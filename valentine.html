@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Deployment 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: "Segoe UI", sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: rgba(0,0,0,0.4);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
+  }
+
+  h1 { font-size: 2em; }
+  h2 { color: #ffd1dc; }
+  p { font-size: 17px; line-height: 1.6; }
+
+  .heart {
+    font-size: 50px;
+    animation: beat 1s infinite;
+    margin: 15px 0;
+  }
+
+  @keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  button {
+    background: #ff4d6d;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+
+  button:hover {
+    background: #ff1e56;
+  }
+
+  #message {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+    color: #ffe6eb;
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  .qr {
+    margin-top: 20px;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Nepali Song -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/wdFxJCzT_MQ?autoplay=1&loop=1&playlist=wdFxJCzT_MQ"
+frameborder="0" allow="autoplay"></iframe>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+  <h1>💘 Valentine Deployment v3.0 💘</h1>
+  <p><strong>Developer:</strong> Santa</p>
+  <p><strong>Status:</strong> Heart Ready ❤️</p>
+
+  <hr>
+
+  <h2>प्रिय ❤️</h2>
+
+  <p>
+    तिमी मेरो जीवनको सबैभन्दा सुन्दर <code>feature</code> हौ।<br>
+    तिमी बिना मेरो संसार <code>404: Happiness Not Found</code> जस्तै हुन्छ।
+  </p>
+
+  <p>
+    तिमी हाँस्दा मेरो मन <code>auto-refresh</code> हुन्छ,<br>
+    तिमी टाढा हुँदा मेरो मुटु <code>timeout</code> हुन्छ।
+  </p>
+
+  <p>
+    म वाचा गर्छु —<br>
+    ✔️ Lifetime love support<br>
+    ✔️ Daily hugs update<br>
+    ✔️ No bugs, no breakups
+  </p>
+
+  <h2>💖 Will you be my Valentine? 💖</h2>
+
+  <div class="heart">❤️</div>
+
+  <button onclick="celebrate()">Accept ❤️</button>
+
+  <div id="message">
+    🎉 Yay! My heart is officially yours 💕<br>
+    — सधैं तिम्रै, <strong>Santa ❤️</strong>
+  </div>
+
+  <!-- 📷 QR Code -->
+  <div class="qr">
+    <p>📷 Scan to open this surprise</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Open%20My%20Valentine%20Surprise" alt="QR Code">
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let confetti = [];
+
+  function celebrate() {
+    document.getElementById("message").style.display = "block";
+    for (let i = 0; i < 150; i++) {
+      confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 4,
+        d: Math.random() * 10,
+        color: `hsl(${Math.random() * 360},100%,70%)`
+      });
+    }
+    animate();
+  }
+
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach((c, i) => {
+      ctx.beginPath();
+      ctx.fillStyle = c.color;
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fill();
+      c.y += c.d;
+      if (c.y > canvas.height) confetti[i].y = 0;
+    });
+    requestAnimationFrame(animate);
+  }
+</script>
+
+</body>
+</html>
